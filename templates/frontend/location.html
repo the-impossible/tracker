@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+    <title>Canpar Express - Locations</title>
+	{% include "frontend/includes/head.html" %}
+	<body class="page-template-default page page-id-234 page-child parent-pageid-225 tfi-site-canpar find-a-location">
+
+		<header class="site-header-wrap">
+			{% include "frontend/includes/navigation.html" %}
+		</header>
+
+		<main id="content" class="main">
+			<div class="content-wrap content-page">
+
+				<section class="page-banner">
+					<div class="page-title-excerpt-wrap">
+						<div class="container">
+							<div class="row">
+								<div class="page-title-column">
+									<h1 class="page-title" tabindex="0">Find a Location</h1>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="location-block" class="orange-block has-bg-color-image aligncenter">
+					<div class="container">
+						<div class="row">
+							<div class="col">
+								<form>
+									<div class="form-row">
+										<div class="col form-group">
+											<fieldset>
+												<h4 class="section-title">Locations</h4>
+												<div class="custom-control custom-checkbox">
+													<input type="checkbox" class="custom-control-input" id="cbLocations1" name="locations[]" value="locations1" onclick="updateTypes();">
+													<label class="custom-control-label" for="cbLocations1" title="Shipping Counter">
+														I don't have an account but would like to ship with Canpar Express.
+													</label>
+												</div>
+
+												<div class="custom-control custom-checkbox">
+													<input type="checkbox" class="custom-control-input" id="cbLocations2" name="locations[]" value="locations2" onclick="updateTypes();">
+													<label class="custom-control-label" for="cbLocations2" title="SMARTSpot">
+														I would like to drop off a package that is labeled and prepaid.
+													</label>
+												</div>
+
+												<div class="custom-control custom-checkbox">
+													<input type="checkbox" class="custom-control-input" id="cbLocations3" name="locations[]" value="locations3" onclick="updateTypes();">
+													<label class="custom-control-label" for="cbLocations3" title="Terminal">
+														Find the mailing address for a Canpar Express location.
+													</label>
+												</div>
+
+											</fieldset>
+										</div>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="map-block" class="orange-block has-bg-color-image aligncenter bg-color-light">
+					<a class="page-anchor" name="map"></a>
+
+					<div class="container" id="map-display">
+						<div class="row">
+							<div class="col-md-12 p-4" id="mapWrapper" style="border:2px solid #E0E0E0;border-radius:12px;">
+
+								<script>
+									function mapLoaded(map) {
+										DISABLE_MAP = false;
+										TILEMAP.BROWSER_ACCURACY_THRESHOLD = 10000000000000;
+
+										tiledMapSettings.browserPosition = function(origin) {
+											tiledMapSettings.home = origin;
+											queryLocations(origin);
+											$("#tiledMap_locationText").html("My Location");
+										};
+
+										tiledMapSettings.geosuccess = function(latlng) {
+											tiledMapSettings.useDistance = true;
+											tiledMapSettings.home = latlng;
+											queryLocations(latlng);
+											$("#tiledMap_locationText").html($("#mapAddress").val() + " " + $("#mapPostalCode").val());
+											$("#btnMapNearSearch").prop("disabled", false);
+										};
+
+										tiledMapSettings.invalidSearchAddress_old = tiledMapSettings.invalidSearchAddress;
+										tiledMapSettings.invalidSearchAddress = function() {
+											tiledMapSettings.invalidSearchAddress_old();
+											$("#tiledMap_locations").html("<br>Please enter an address.");
+										};
+
+										tiledMapSettings.geofail_old = tiledMapSettings.geofail;
+										tiledMapSettings.geofail = function() {
+											tiledMapSettings.geofail_old();
+											$("#tiledMap_locations").html("<br>Unable to find your address.");
+										};
+
+										if (DISABLE_MAP) {
+											TILEMAP.enableMap(map, false);
+											$("#DEBUG_tiledMap_notifyDisabled").show();
+										} else {
+											$("#DEBUG_tiledMap_notifyDisabled").hide();
+										}
+
+										TILEMAP.enableMap(map, false);
+										$("#tiledMap").css("visibility", "visible");
+										deferred_mapLoaded.resolve(map);
+									}
+
+									function mapSectionLoaded() {
+										initializeMap(mapLoaded);
+									}
+								</script>
+
+								<div id="content_map">
+									{% include "frontend/includes/map.html" %}
+								</div>
+
+								<script>
+									mapSectionLoaded();
+								</script>
+
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="cta-block_2" class="orange-block cta-block icon-columns-cta select-posts text-dark no-bg-image">
+					<div class="section-contents">
+						<div class="container">
+							<div class="row">
+
+								<div class="col cta-col">
+									<div class="card">
+										<div class="card-body">
+
+											<div class="card-icon" style="background-image:url('{% static "frontend/images/icon-become_a_customer.svg" %}')"></div>
+
+											<div class="card-content">
+												<h3 class="h3 card-title">Become a Customer</h3>
+
+												<div class="card-text-and-links">
+													<div class="card-text">
+														<p>Start shipping with confidence and peace of mind!</p>
+													</div>
+
+													<div class="card-link-container">
+														<a class="card-link learn-more-link" href="{% url 'landing:home' %}" target="_self">
+															Learn More
+														</a>
+													</div>
+												</div>
+
+											</div>
+
+										</div>
+									</div>
+								</div>
+
+								<div class="col cta-col">
+									<div class="card">
+										<div class="card-body">
+
+											<div class="card-icon" style="background-image:url('{% static "frontend/images/icon-shipping_support.svg" %}')"></div>
+
+											<div class="card-content">
+												<h3 class="h3 card-title">Shipping Support</h3>
+
+												<div class="card-text-and-links">
+													<div class="card-text">
+														<p>Ensure your packages arrive on time and intact by following these helpful hints for packaging.</p>
+													</div>
+
+													<div class="card-link-container">
+														<a class="card-link learn-more-link" href="{% url 'landing:home' %}" target="_self">
+															Learn More
+														</a>
+													</div>
+												</div>
+
+											</div>
+
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="footer-breadcrumbs" class="breadcrumbs">
+					<div class="container">
+						<div class="row">
+							<div class="col-12">
+								<p class="yoast-breadcrumb">
+									<span>
+										<span>
+											<a href="{% url 'landing:home' %}">Shipping</a>
+											<span>
+												<a href="{% url 'landing:home' %}">Shipping Tools</a>
+												<span class="breadcrumb_last" aria-current="page">
+													Find a Location
+												</span>
+											</span>
+										</span>
+									</span>
+								</p>
+							</div>
+						</div>
+					</div>
+				</section>
+
+			</div>
+		</main>
+
+		{% include "frontend/includes/footer.html" %}
+
+		{% include "frontend/includes/registration.html" %}
+		{% include "frontend/includes/scripts.html" %}
+	</body>
+</html>

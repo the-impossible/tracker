@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<head>
+
+	<!-- Google Analytics -->
+	<script>
+	window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)};ga.l=+new Date;
+	ga('create', 'UA-9836827-1', 'auto');
+	ga('send', 'pageview');
+	</script>
+	<script async src='https://www.google-analytics.com/analytics.js'></script>
+	<!-- End Google Analytics -->
+
+
+	<script type="text/javascript" src="../../content/js/jquery-1.12.4.min.js"></script>
+	<script type="text/javascript" src="../../content/js/js.cookie.min.js"></script>
+	<script type="text/javascript" src="../../content/js/localize.min.js"></script>
+	<script type="text/javascript" src="../../content/js/canpar-public.min.js"></script>
+	<script type="text/javascript" src="../../content/js/api-servers.js"></script>
+
+    <link rel="profile" href="http://gmpg.org/xfn/11">
+    <meta http-equiv="cache-control" content="max-age=0"/>
+    <meta http-equiv="cache-control" content="no-cache"/>
+    <meta http-equiv="expires" content="0"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="pingback" href="../../xmlrpc.html">
+
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm//slick-carousel/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm//slick-carousel/slick/slick-theme.css"/>
+
+
+
+	<title>Track a Package</title>
+	<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+	<link rel="canonical" href="https://www.canpar.com/en/tracking/track.htm" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Track a Package" />
+	<meta property="og:url" content="https://www.canpar.com/en/tracking/track.htm" />
+	<meta property="og:site_name" content="Canpar Express" />
+	<meta property="og:image" content="https://www.canpar.com/content/images/tile-wide.jpg">
+
+<link rel='stylesheet' id='wp-block-library-css'  href='../../wp-includes/css/dist/block-library/style.css?ver=5.5.1' type='text/css' media='all' />
+<link rel='stylesheet' id='tablepress-default-css'  href='../../wp-content/plugins/tablepress/css/default.min2f3e.css?ver=1.12' type='text/css' media='all' />
+<link rel='stylesheet' id='canpar/css-css'  href='../../content/css/canpar-main.css?v=1' type='text/css' media='all' />
+<link rel="stylesheet" type="text/css" href="../../content/css/column-table.css"/>
+<link rel="stylesheet" type="text/css" href="../../content/css/canpar3.0.css"/>
+
+
+<link rel="https://api.w.org/" href="../../wp-json/index.html" /><link rel="alternate" type="application/json" href="../../wp-json/wp/v2/pages/225.json" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="../../xmlrpc0db0.html?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="../../wp-includes/wlwmanifest.xml" /> 
+
+
+<link rel="icon" href="../../wp-content/uploads/2020/09/cropped-Favicon_Canpar-32x32.png" sizes="32x32" />
+<link rel="icon" href="../../wp-content/uploads/2020/09/cropped-Favicon_Canpar-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="../../wp-content/uploads/2020/09/cropped-Favicon_Canpar-180x180.png" />
+
+
+
+	<script type="text/javascript" src="../../core/tracking/t-core.js"></script>
+
+
+	<script>
+		var root = "../../";
+		function navLoaded() {
+			_navReady();
+			$("#navMenuTracking").addClass("active");
+		}
+		/*function alertLoaded() {
+			//Alert Banner Slider - Add .active to first slide
+			//$('#alert-slider .carousel-inner .carousel-item:first-of-type').addClass('active');
+		}*/
+	</script>
+
+
+	<style>
+		#trackAnother1 {display: none;}
+		#trackAnother2 {display: none;}
+		#referenceBlock, #shortTrackingBlock {display: none;}
+		#errorBox {display: none;}
+		
+
+		#summaryBlock, #detailBlock, #mapBlock {display: none;}	
+		#searchingBlock, #noResultsBlock {display: none;}
+
+		.ui-datepicker {
+			width: 20em;
+		}
+		.pointer {
+			cursor: pointer;
+		}
+		.btn-group-toggle label {
+			border-color: #004B8E !important;
+		}
+		.btn-group-toggle label.active {
+			background-color: #004B8E !important;
+		}
+
+	</style>
+
+</head>
+
+<body class="page-template-default page page-id-225 page-parent page-child parent-pageid-222 tfi-site-canpar shipping-tools">
+
+	<!-- Alert banner  -->
+	<div id='content_alert'></div>
+	<script>loadSection("content_alert", root+"en/_include/alert.htm");</script>
+	
+	<header class="site-header-wrap">
+	<div id='content_navigation'></div>
+	<script>loadSection("content_navigation", root+"en/_include/navigation.htm", navLoaded);</script>
+	</header>
+
+
+	<main id="content" class="main">
+
+
+<div class="content-wrap content-page">
+
+
+	<section class="page-banner" id='pageTitle'>
+		<div class="page-title-excerpt-wrap">
+			<div class="container">
+				<div class="row">
+					<div class="back-to-parent-link-column" id="trackAnother1">
+						<a class="back-to-parent-link pointer" onclick='newSearch();'>
+						Track Another Package
+						</a>
+					</div>
+
+					<div class="page-title-column">
+						<h1 tabindex="0" class="page-title">Track a Package</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id='errorBox' class="orange-block faqs-block has-bg-color-image bg-color-light aligncenter p-3 m-0">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<div class="form-row justify-content-center">
+						<div class="col-8 alert alert-danger">
+							<p id='errorResult'>error</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	
+	<section id="searchingBlock" class="orange-block faqs-block has-bg-color-image p-4">
+		<div class="container">
+		<div class="row">
+		<div class="col-12">
+			Searching...<br>
+			<div class="spinner-border text-primary" role="status">
+				<span class="sr-only"></span>
+			</div>
+		</div>
+		</div>
+		</div>
+	</section>
+
+	<section id="noResultsBlock" class="orange-block faqs-block has-bg-color-image p-4">
+		<div class="container">
+		<div class="row">
+		<div class="col-12">
+			<p class='text-danger font-weight-bold'>No results available yet.<p>
+			<div id='trackingWith'></div>
+			<br>
+			Please verify your input, or try again at a later date.<br>
+			<br>
+			<div class="col-md-6 form-group">
+				<div class="input-group">
+					<div class="input-group-append">
+						<button type="button" class="btn btn-primary" onclick='retry();'>Edit / Retry</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+		</div>
+	</section>
+
+
+	<section id="searchBlock" class="orange-block faqs-block has-bg-color-image bg-color-light aligncenter">
+
+            <div class="container" stlye='border:1px solid black;'>
+                <div class="row">
+                    <div class="col">
+
+                        <!-- <h2 class="section-title"><i>(title)</i></h2> -->
+                        
+                        <form>
+							<div class="form-row justify-content-center p-4" id='trackingTypeChoice'>
+								<div class="btn-group btn-group-toggle" style='flex-wrap:' data-toggle="buttons">
+									<label class="btn btn-primary active">
+										<input type="radio" name="trackType" id="trackNum" autocomplete="off" onclick='changeTrackType();'>
+										Tracking Number
+									</label>
+									<label class="btn btn-primary">
+										<input type="radio" name="trackType" id="trackNotice" autocomplete="off" onclick='changeTrackType();'>
+										Delivery Notice
+									</label>
+									<label class="btn btn-primary">
+										<input type="radio" name="trackType" id="trackTag" autocomplete="off" onclick='changeTrackType();'>
+										Pickup Tag
+									</label>
+									<label class="btn btn-primary">
+										<input type="radio" name="trackType" id="trackRef" autocomplete="off" onclick='changeTrackType();'>
+										Reference Number
+									</label>
+								</div>
+							</div>
+                            <div class="form-row justify-content-center" >
+                                <div class="col-md-6 form-group" id='trackingBlock'>
+                                    <div class="input-group">
+										<textarea class="form-control" id="trackValue" rows=1></textarea>
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btn-primary" onclick='trackBarcode(false,false,false);'>Track</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row justify-content-center">
+                                <div class="col-md-6 form-group" id='referenceBlock'>
+                                    <div class="input-group">
+										Enter your reference number here and the destination postal code or shipper number below: 
+
+
+										<div class="form-row">
+											<div class="col-md-12 form-group">
+												<label for="reference">Reference</label>
+												<input type="text" class="form-control" id="reference">
+											</div>
+											<div class="col-md-6 form-group">
+												<label for="shipperNum">Shipper Number</label>
+												<input type="text" class="form-control" id="shipperNum">
+											</div>
+											<div class="col-md-6 form-group">
+												<label for="postalCode">or Destination Postal Code</label>
+												<input type="text" class="form-control" id="postalCode">
+											</div>
+										</div>
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btn-primary" onclick='trackBarcode(true,false,false);'>Track</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row justify-content-center">
+                                <div class="col-md-6 form-group" id='shortTrackingBlock'>
+                                    <div class="input-group">
+	
+										<div class="form-row">
+											<div class="col-md-12 form-group">
+												<label for="shortTrackValue">Tracking Number</label>
+												<input type="text" class="form-control" id="shortTrackValue">
+											</div>
+											<div class="col-md-6 form-group">
+												<label for="shortShipperNum">Shipper Number</label>
+												<input type="text" class="form-control" id="shortShipperNum">
+											</div>
+											<div class="col-md-6 form-group">
+												<label for="shortPostalCode">or Destination Postal Code</label>
+												<input type="text" class="form-control" id="shortPostalCode">
+											</div>
+										</div>
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btn-primary" onclick='trackBarcode(false,false,true);'>Track</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </form>
+
+
+                    </div>
+                </div>
+            </div>
+
+	</section>
+
+	<section id="summaryBlock" class="orange-block faqs-block has-bg-color-image p-0">
+		<div class="container">
+		<div class="row">
+		<div class="col-12">
+
+
+			<div id="summaryTable" class='columnTable'>
+				<table id="tablepress-2" class="tablepress table-striped tablepress-id-2">
+					<thead>
+						<tr class="row-1 odd"><th class="column-1" colspan='6'>Tracking Summary</th></tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="column-1">Tracking Number</td>
+							<td class="column-2" id="trackingNum"></td>
+							<td class="column-2">
+							</td>
+							
+							<td class="column-1" id='destination_label'>Destination</td>
+							<td class="column-2" id='destination'></td>
+							<td class="column-2" id='extra'></td>
+						</tr>
+						<tr>
+							<td class="column-1">Reference</td>
+							<td class="column-2" id="reference"></td>
+							<td class="column-2"></td>
+
+							<td class="column-1">Services</td>
+							<td class="column-2" id="services"></td>
+							<td class="column-2"></td>
+						</tr>
+						<tr>
+							<td class="column-1">Status</td>
+							<td class="column-2" id="status"></td>
+							<td class="column-2"></td>
+
+							<td class="column-1" id='signed_by_label'>Signed For By</td>
+							<td class="column-2" id="signed_by"></td>
+							<td class="column-2"></td>
+						</tr>
+						<tr id='shipping_date_row'>
+							<td class="column-1">Shipping Date</td>
+							<td class="column-2" id="shipping_date"></td>
+							<td class="column-2"></td>
+
+							<td class="column-1"></td>
+							<td class="column-2"></td>
+							<td class="column-2"></td>
+						</tr>
+
+						<tr id='estimated_delivery_date_row'>
+							<td class="column-1">Estimated Delivery Date</td>
+							<td class="column-2" id="estimated_delivery_date"></td>
+							<td class="column-2" id="pd_flag_comments"></td>
+
+							<td class="column-1" ></td>
+							<td class="column-2" id="estimated_delivery_date2"></td>
+							<td class="column-2"></td>
+						</tr>
+						<tr>
+
+							<td class="column-1" colspan=2>
+								<div id='postalCodeSearchBlock'>
+									<label for="postalCodeSearch">Destination Postal Code</label>
+									<input type="text" class="form-control" id="postalCodeSearch" >
+								</div>
+								<br>
+								<input id='pod' type='button' class="btn btn-primary py-2 btn-block"  value='Proof of Delivery'>
+								<input id="trackshipment" type='button' class="btn btn-primary py-2 btn-block" value='Track Shipment'>
+
+								<input id="deliveryoptions" type='button' class="btn btn-primary py-2 btn-block" value='Delivery Options'>
+							</td>
+							<td class="column-2"></td>
+
+							<td class="column-1"></td>
+							<td class="column-2"></td>
+							<td class="column-2"></td>
+						</tr>
+						<tr id='labelCreated' class='d-none'>
+							<td class="column-1" colspan='6'>
+								<b>Label created</b> - The shipper has created a label for your package and has sent us the electronic information.  If no other tracking detail is showing, we have not yet received the package in our system.  Please check back later for status updates which will be available once the package has been picked up.
+							</td>
+						</tr>
+
+					</tbody>
+				</table>
+
+			</div>
+
+		</div>
+		</div>
+		</div>
+	</section>
+
+
+
+
+	<section id="mapBlock" class="orange-block faqs-block has-bg-color-image p-0">
+		<div class="container">
+		<div class="row"  style='border1:1px solid black;'>
+
+		<div class="col-12">
+			<div id="summaryTable" class='columnTable'>
+				<table id="tablepress-2" class="tablepress table-striped tablepress-id-2">
+					<thead>
+						<tr class="row-1 odd"><th class="column-1" colspan='6'>Your packages(s) are available for pickup at:</th></tr>
+					</thead>
+				</table>
+			</div>
+
+		</div>
+
+		<div class="col-md-4">
+
+			<div id='mapDiv' style='width:100%; height:300px;' class='d-inline-block'>
+			</div>
+		</div>
+		<div class="col-md-8">
+			<b>Company:</b>
+			<div id='pickupName' class='pl-4'></div>
+			<b>Address:</b>
+			<div id='pickupAddress' class='pl-4'></div>
+			<b>Hours of Operation:</b>
+			<div id='pickupHours' class='pl-4'></div>
+			<div class='pl-2 pt-4 text-danger'>
+				Identification is required for parcel pickup.
+			</div>
+		</div>
+
+		</div>
+		</div>
+	</section>
+
+
+
+	<section id="detailBlock" class="orange-block faqs-block has-bg-color-image pt-0">
+		<div class="container">
+		<div class="row">
+		<div class="col-12">
+
+			<div id="detailsTableTitle" class='columnTable'>
+				<table id="tablepress-2" class="tablepress table-striped tablepress-id-2">
+					<thead>
+						<tr class="row-1 odd"><th class="column-1" colspan='4'>Tracking Details</th></tr>
+					<thead>
+				</table>
+			</div>
+			<div id="detailsTable" class='headerColumnTable'>
+				<table id="detailTable" class="tablepress table-striped">
+					<thead>
+						<tr>
+							<th>Date</th>
+							<th>Event</th>
+							<th>Location</th>
+							<th>Comments</th>
+						</tr>
+					</thead>
+					<tbody id="events">
+						<tr id="event">
+							<td data-title="Date" id="date"></td>
+							<td data-title="Event" id="event_desc"></td>
+							<td data-title="Location" id="location"></td>
+							<td data-title="Comments" id="comments"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		</div>
+		</div>
+	</section>
+
+
+
+<!--
+	<section id="page-block_1" class="orange-block faqs-block  has-bg-color-image">
+	Bottom [TBD]
+	</section>
+-->
+
+
+	<div id='trackAnother2'>
+	<section id="footer-breadcrumbs" class="breadcrumbs" >
+		<div class="container">
+			<div class="row">
+				<div class="col-12">
+					<a class='pointer' onclick='newSearch();'>Track Another Package</a>
+				</div>
+			</div>
+		</div>
+	</section>
+	</div>
+
+
+</div>
+
+</main>
+
+<footer class="footer">
+<div id='content_footer'></div>
+<script>loadSection("content_footer", root+"en/_include/footer.htm");</script>
+</footer>
+
+<div id='content_registration'></div>
+<script>loadSection("content_registration", root+"en/_include/registration.htm");</script>
+
+
+<script type='text/javascript' id='orange-js-js-extra'>
+var ajax_localize = "";
+</script>
+<script type='text/javascript' src='../../content/js/canpar-main.min.js' id='orange-js-js'></script>
+<script type='text/javascript' src='../../content/js/orange-main.min.js' id='canpar/js-js'></script>
+<!-- <script type='text/javascript' src='../../wp-includes/js/wp-embed.mind03b.js?ver=5.5.1' id='wp-embed-js'></script> -->
+
+<script type="text/javascript" src="//cdn.jsdelivr.net/npm//slick-carousel/slick/slick.min.js"></script>
+
+
+<link rel="stylesheet" type="text/css" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+<link rel="stylesheet" type="text/css" href="/content/css/canpar-tilemap.css"/>
+<script type="text/javascript" src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script type="text/javascript" src="/content/js/canpar-tilemap.js"></script>
+
+
+</body>
+</html>

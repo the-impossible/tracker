@@ -1,0 +1,308 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+	{% include "frontend/includes/head.html" %}
+	<body class="home page-template-default page page-id-305 tfi-site-canpar">
+		<header class="site-header-wrap">
+			{% include "frontend/includes/navigation.html" %}
+		</header>
+
+        <style>
+            .delivery-page {
+                background: #f5f7fb;
+                padding: 70px 0;
+            }
+
+            .delivery-card {
+                background: #fff;
+                border-radius: 18px;
+                box-shadow: 0 15px 45px rgba(0, 0, 0, .08);
+                overflow: hidden;
+                margin-bottom: 35px;
+                border: none;
+            }
+
+            .delivery-header {
+                background: linear-gradient(135deg, #f58220, #ff9f43);
+                color: #fff;
+                padding: 30px 40px;
+            }
+
+            .delivery-header h2 {
+                margin: 0;
+                font-size: 30px;
+                font-weight: 700;
+            }
+
+            .delivery-header p {
+                margin: 8px 0 0;
+                opacity: .9;
+            }
+
+            .delivery-body {
+                padding: 40px;
+            }
+
+            .summary-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 20px;
+            }
+
+            .summary-item {
+                background: #fafafa;
+                border: 1px solid #ececec;
+                border-radius: 12px;
+                padding: 18px;
+                transition: .3s;
+            }
+
+            .summary-item:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+            }
+
+            .summary-item span {
+                display: block;
+                color: #888;
+                font-size: 13px;
+                margin-bottom: 6px;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+            }
+
+            .summary-item strong {
+                font-size: 18px;
+                color: #222;
+            }
+
+            .section-title {
+                font-size: 24px;
+                font-weight: 700;
+                margin-bottom: 30px;
+                color: #222;
+            }
+
+            .payment-box {
+                background: #fff;
+                border-radius: 18px;
+                box-shadow: 0 15px 45px rgba(0, 0, 0, .08);
+                padding: 40px;
+            }
+
+            .payment-box .form-group {
+                margin-bottom: 25px;
+            }
+
+            .payment-box label {
+                display: block;
+                font-weight: 600;
+                margin-bottom: 8px;
+                color: #444;
+            }
+
+            .payment-box .form-input {
+                width: 100%;
+                height: 55px;
+                border: 1px solid #ddd;
+                border-radius: 10px;
+                padding: 0 18px;
+                font-size: 15px;
+                transition: .3s;
+            }
+
+            .payment-box .form-input:focus {
+                outline: none;
+                border-color: #f58220;
+                box-shadow: 0 0 0 4px rgba(245, 130, 32, .15);
+            }
+
+            .payment-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .secure-note {
+                margin-top: 20px;
+                color: #777;
+                font-size: 14px;
+            }
+
+            .pay-btn {
+                width: 100%;
+                height: 58px;
+                border: none;
+                border-radius: 10px;
+                background: linear-gradient(135deg, #f58220, #ff9f43);
+                color: #fff;
+                font-size: 17px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: .3s;
+            }
+
+            .pay-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 30px rgba(245, 130, 32, .35);
+            }
+
+            #paymentStatus {
+                display: none;
+                margin-top: 25px;
+                padding: 18px;
+                border-radius: 10px;
+                background: #e9f9ef;
+                color: #1c7c3d;
+                font-weight: 600;
+                border: 1px solid #b8ebc8;
+            }
+
+            @media (max-width: 768px) {
+                .delivery-header,
+                .delivery-body,
+                .payment-box {
+                    padding: 25px;
+                }
+
+                .payment-row {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <main id="content" class="main">
+            <div class="content-wrap content-page content-home">
+                <section class="page-banner">
+                    <div class="page-title-excerpt-wrap">
+                        <div class="container">
+                            <div class="row">
+                                <div class="page-title-column">
+                                    <h1 class="page-title" tabindex="0">Delivery Confirmation</h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="delivery-page">
+                    <div class="container">
+                        {% include "frontend/includes/messages.html" %}
+
+                        <div class="delivery-card">
+                            <div class="delivery-header success">
+                                <h2>Delivery Request Submitted</h2>
+                                <p>
+                                    Thank you! Your delivery request has been received successfully and your
+                                    <strong>$0.99 CAD</strong> processing fee has been paid. Our logistics team will now review your shipment and get it delivered.
+                                </p>
+                            </div>
+
+                            <div class="delivery-body">
+                                <div class="summary-grid">
+
+                                    <div class="summary-item">
+                                        <span>Reference Number</span>
+                                        <strong>{{delivery.reference}}</strong>
+                                    </div>
+
+                                    <div class="summary-item">
+                                        <span>Payment Status</span>
+                                        <strong class="text-success">{{delivery.payments.status|upper}}</strong>
+                                    </div>
+
+                                    <div class="summary-item">
+                                        <span>Processing Fee</span>
+                                        <strong>${{delivery.payments.amount}} CAD</strong>
+                                    </div>
+
+                                    <div class="summary-item">
+                                        <span>Shipment Status</span>
+                                        <strong>Under Review</strong>
+                                    </div>
+
+                                    <div class="summary-item">
+                                        <span>Receiver</span>
+                                        <strong>{{delivery.receiver_name|title}}</strong>
+                                    </div>
+
+                                    <div class="summary-item">
+                                        <span>Destination</span>
+                                        <strong>{{delivery.address|truncatechars:40}}</strong>
+                                    </div>
+
+                                    <div class="summary-item">
+                                        <span>Delivery Service</span>
+                                        <strong>Express Delivery</strong>
+                                    </div>
+
+                                    <div class="summary-item">
+                                        <span>Estimated Review Time</span>
+                                        <strong>Within 24 Hours</strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="delivery-timeline mt-4">
+
+                                    <h4>What Happens Next?</h4>
+
+                                    <ul>
+                                        <li class="completed">
+                                            ✓ Processing fee received.
+                                        </li>
+
+                                        <li class="completed">
+                                            ✓ Delivery request submitted.
+                                        </li>
+
+                                        <li class="active">
+                                            Our logistics team is reviewing your shipment details.
+                                        </li>
+
+                                        <li>
+                                            Once approved, your package will be scheduled for dispatch.
+                                        </li>
+
+                                    </ul>
+
+                                </div>
+
+                                <div class="alert alert-info mt-4">
+                                    <strong>Important:</strong> The <strong>${{delivery.payments.amount}} CAD</strong> processing fee is non-refundable and covers the review and preparation of your shipment request. No delivery charges have been collected yet.
+
+                                </div>
+
+                                <div class="text-center mt-5">
+                                    <a href="{% url "landing:home" %}" class="btn btn-outline-primary ml-2">
+                                        Return Home
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <script>
+            window.setTimeout(function() {
+                $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                    $(this).remove();
+                });
+
+                $("#remove").fadeTo(500, 0).slideUp(500, function(){
+                    $(this).remove();
+                });
+            }, 10000);
+        </script>
+
+		{% include "frontend/includes/footer.html" %}
+
+		{% include "frontend/includes/registration.html" %}
+		{% include "frontend/includes/scripts.html" %}
+	</body>
+</html>

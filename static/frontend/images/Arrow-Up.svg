@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
+    <g fill="none" transform="translate(-46.789 44) rotate(-90)">
+        <rect transform="translate(30 46.789)"/>
+        <g stroke="#0d1c2b" stroke-miterlimit="10" stroke-width="1.5px">
+            <line x2="11.978" transform="translate(30 53.788)"/>
+            <path d="M36,58.677l5.444-5.444L36,47.788" transform="translate(0.533 0.555)"/>
+        </g>
+    </g>
+</svg>

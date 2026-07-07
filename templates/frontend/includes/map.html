@@ -1,0 +1,458 @@
+{% load static %}
+<script>
+	if ( typeof window.lang.en === "undefined" ) {
+		window.lang.en = {};
+		window.lang.fr = {};
+	}
+
+
+	window.lang.en["near"] = "Near";
+	window.lang.en["search"] = "Search";
+	window.lang.en["address"] = "Address and City";
+	window.lang.en["postal_code"] = "Postal Code";
+	window.lang.en["your_location"] = "Use Your Location";
+	window.lang.en["first10"] = "Show first 10 locations";
+	window.lang.en["first20"] = "Show first 20 locations";
+	window.lang.en["first50"] = "Show first 50 locations";
+	window.lang.en["status.unknown"] = "Unknown";
+	window.lang.en["status.my_location"] = "My Location";
+	window.lang.en["status.searching"] = "Searching..."
+
+	window.lang.fr["near"] = "près";
+	window.lang.fr["search"] = "Rechercher";
+	window.lang.fr["address"] = "Adresse et ville";
+	window.lang.fr["postal_code"] = "Code postal";
+	window.lang.fr["your_location"] = "Utiliser Mon Adresse";
+	window.lang.fr["first10"] = "Afficher les 10 premières adresses";
+	window.lang.fr["first20"] = "Afficher les 20 premières adresses";
+	window.lang.fr["first50"] = "Afficher les 50 premières adresses";
+	window.lang.fr["status.unknown"] = "inconnu";
+	window.lang.fr["status.my_location"] = "Mon Adresse";
+	window.lang.fr["status.searching"] = "recherche..."
+
+
+	var globalTiledMap = null;
+	var tiledMapSettings = {};
+	tiledMapSettings.markers = null;
+	tiledMapSettings.home = null;
+	tiledMapSettings.homeMarker = null;
+	tiledMapSettings.useDistance = false;
+	tiledMapSettings.addresses = null;
+	tiledMapSettings.limit = 10;
+	tiledMapSettings.onSelect = null;
+	tiledMapSettings.onClick = null;
+
+	//var tiledMapMarkers = null;
+	//var tiledMapHome = null;
+
+	function initializeMap(callback) {
+		localizePage();
+		$("#mapAddress").attr('placeholder', localizeText("address"));
+		$("#mapPostalCode").attr('placeholder', localizeText("postal_code"));
+
+		//Load in mapping styles asynchronously
+	//	$('<style>').load("https://unpkg.com/leaflet@1.7.1/dist/leaflet.css").appendTo("head");
+		$('<style>').load("{% static 'frontend/css/canpar-tilemap.css' %}").appendTo("head");
+
+		//TODO: don't use global method for this
+		/*$.ajaxSetup({
+			cache: true
+		});*/
+
+
+		//Load in mapping scripts dynamically in the background.
+		sequentialLoad([
+				//'https://unpkg.com/leaflet@1.7.1/dist/leaflet.js' ,
+			//	'https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js',
+				"{% static 'frontend/js/canpar-tilemap.js' %}"
+			], function() {
+
+				//console.log("this.callback = "+callback);
+				//L.NumberedDivIcon.iconRoot = '/images/map/';
+				TILEMAP.iconRoot = '/content/images/map/';
+
+				var tiledMap = L.map('tiledMap');
+				globalTiledMap = tiledMap
+				//var osm = getTileMap(1,30);
+				var osm = TILEMAP.getTileMap(5,19);
+
+				tiledMap.addLayer(osm);
+
+				tiledMapSettings.markers = new L.FeatureGroup();
+
+				//map.addControl(new customDemoControl());
+				//getBrowserLocation(browserPosition, browserPositionFailed);
+				if (typeof callback === 'function') {
+					//console.log("do callback");
+					//console.log("this.callback = "+this.callback);
+					callback(globalTiledMap);
+				}
+
+
+			}
+		);
+	}
+
+	function tiledMap_clear() {
+		$("#tiledMap_locations").html("");
+		if (!DISABLE_MAP) {
+			tiledMapSettings.markers.clearLayers();
+			if (tiledMapSettings.homeMarker != null) {
+				globalTiledMap.removeLayer(tiledMapSettings.homeMarker);
+				tiledMapSettings.homeMarker = null;
+			}
+		}
+	}
+	function tiledMap_addAddress(index, address, onSelectName) {
+		var dist = address.distance;
+		if (tiledMapSettings.useDistance!==true || (typeof dist === 'undefined'))
+			dist=null;
+
+		var selectButton = (typeof onSelectName != 'string') ? "" :
+			("<div class='text-center'><button type='button' class='btn btn-primary btn-sm' onclick='"+onSelectName+"("+
+				index+");'>Select</button></div>" );
+
+		if (address.body==null) {
+			address.body =
+				address.address_line_1+"<br>"+
+				address.city+" "+
+				address.province +", "+
+				address.postal_code+"<br>"+
+				address.attention;
+		}
+
+		var htm =
+			"<td class='address'>"+
+			(dist==null?"":("<div class='address_distance'>"+dist+" km</div>"))+
+			"<div class='address_content'>" +
+			"<div class='address_title'>"+(index+1)+": "+address.name + "</div>"+
+
+			address.body +
+
+			"<br>"+
+			selectButton +
+			"</div></td>";
+
+
+		$("#tiledMap_locations").append( "<tr>"+htm+"</tr>");
+	}
+
+
+	function tiledMap_addAddressMarker(index, address, onSelect, color) {
+
+		//////////////////////////////////////////////////////
+		if (!DISABLE_MAP) {
+			//MARKER
+			if (typeof address.color!=='string')
+				address.color = 'blue'
+
+
+			var latLng = address.latLng;
+			var icon = 'marker-'+address.color+'.png';	//marker-orange.png
+			var zOffset= 1000 - index;	//Smaller numbers on top
+			var marker = new L.Marker(latLng, {icon:new L.NumberedDivIcon({icon:icon, number: ''+(index+1)}), zIndexOffset:zOffset});
+			//marker.zIndexOffset = 1000 - index;
+			//marker.zIndexOffset = 1000 - index;
+			marker.addTo(tiledMapSettings.markers);
+			//globalTiledMap.addLayer(marker);
+
+			/*if (false) {marker.bindPopup("Distance["+points[i].id+"]: "+ points[i].dist+"m");}*/
+			//marker.index=index;
+			if (typeof onSelectName == 'function')
+				marker.on('click', onSelect);
+		}
+		//////////////////////////////////////////////////////
+
+	}
+
+	function tiledMap_setAddresses(addresses, onSelect, onClick) {
+		//Store values for refresh
+		tiledMapSettings.addresses = addresses;
+		tiledMapSettings.onSelect = onSelect;
+		tiledMapSettings.onClick = onClick;
+
+
+		tiledMap_clear();
+		for (var a=0; a<Math.min(addresses.length, tiledMapSettings.limit); a++) {
+			tiledMap_addAddress(a, addresses[a], onSelect);
+			tiledMap_addAddressMarker(a, addresses[a], onClick);
+		}
+
+
+		if (!DISABLE_MAP) {
+			//console.log("Center map now");
+			//globalTiledMap.invalidateSize();
+
+			var useBounds = tiledMapSettings.markers.getBounds();//.pad(0.01);
+			//console.log(">> "+JSON.stringify(useBounds.getCenter()));
+			globalTiledMap.fitBounds(useBounds);
+
+			//console.log("fitBounds complete: "+JSON.stringify(globalTiledMap.getCenter()));
+
+			//Add AFTER fitBounds to ensure it works properly
+			globalTiledMap.addLayer(tiledMapSettings.markers);
+
+			//Workaround.
+			if (globalTiledMap.getSize().equals(L.point(0,0))) {
+				console.log("Mapsize is wrong; revalidating in 100ms");
+				setTimeout(function() {
+					globalTiledMap.invalidateSize();
+					globalTiledMap.fitBounds(useBounds);
+				}, 100);
+			}
+
+			if (tiledMapSettings.useDistance===true) {
+				if (tiledMapSettings.home!=null) {
+					tiledMapSettings.homeMarker = new L.Marker(tiledMapSettings.home, {icon:new L.NumberedDivIcon({icon:'marker-home.png'}), zIndexOffset:1001});
+					globalTiledMap.addLayer(tiledMapSettings.homeMarker);
+				}
+			}
+
+		}
+	}
+
+
+	function tiledMap_centerOn(center) {
+		if (!DISABLE_MAP) {
+
+			globalTiledMap.setView(center, 15);
+
+			if (tiledMapSettings.useDistance===true) {
+				if (tiledMapSettings.home!=null) {
+					tiledMapSettings.homeMarker = new L.Marker(tiledMapSettings.home, {icon:new L.NumberedDivIcon({icon:'marker-home.png'}), zIndexOffset:1001});
+					globalTiledMap.addLayer(tiledMapSettings.homeMarker);
+				}
+			}
+		}
+	}
+
+	function tiledMap_calculateCenter(addresses) {
+		var aveX=0, aveY=0;
+		for (var i=0; i<addresses.length; i++) {
+			aveX += addresses[i].latLng.lat;
+			aveY += addresses[i].latLng.lng;
+		}
+		aveX /= addresses.length;
+		aveY /= addresses.length;
+		var center = new L.LatLng(aveX, aveY);
+		//console.log("Averaged center: " + center);
+		return center;
+	}
+	function tiledMap_sort(addresses, center) {
+		if (center!=null) {
+			//console.log("auto distance");
+			for (var i=0; i<addresses.length; i++) {
+				var latLng = addresses[i].latLng;
+				addresses[i].dist = Math.floor(latLng.distanceTo(center));
+				addresses[i].distance = Math.floor( addresses[i].dist/100.0 ) / 10;
+
+			}
+		}
+		addresses.sort(function(a, b){return a.dist - b.dist});
+	}
+
+	function tiledMap_refreshAddresses() {
+		var newLimit = parseInt($('#numMarkers').find(":selected").val());
+		//if ( tiledMapSettings.limit != newLimit ) {
+			tiledMapSettings.limit = newLimit;
+			tiledMap_setAddresses(tiledMapSettings.addresses, tiledMapSettings.onSelect, tiledMapSettings.onClick);
+		//}
+	}
+
+	tiledMapSettings.findStart = function() {
+		$("#btnMapNearSearch").prop('disabled', true);
+		$("#tiledMap_locationText").html( localizeText("status.searching") );
+
+		var address = $("#mapAddress").val();
+		var pc = $("#mapPostalCode").val();
+		//alert("before calling getGeoAddresses_addressPc");
+		var addresses = TILEMAP.getGeoAddresses_addressPc(address, pc);
+		//alert("addresses.length :"+addresses.length);
+		if (addresses.length==0) {
+			tiledMapSettings.invalidSearchAddress();
+			return;
+		}
+		//alert("after calling getGeoAddresses_addressPc*****************");
+		TILEMAP.multiGeocodeLookup(addresses, tiledMapSettings.geosuccess, tiledMapSettings.geofail);
+	}
+
+
+	tiledMapSettings.invalidSearchAddress = function() {
+		console.log("missing input");
+		$("#tiledMap_locationText").html( localizeText("status.unknown") );
+		$("#btnMapNearSearch").prop('disabled', false);
+	}
+
+	tiledMapSettings.geosuccess = function(latlng) {
+		console.log("geo lookup success: "+latlng);
+		if (tiledMapSettings.addresses==null) {
+			console.log("No addresses to sort.");
+			return
+		}
+		//addMarkers(globalPoints, sharedmap, latlng);
+
+		tiledMapSettings.home = latlng;
+		tiledMapSettings.useDistance = true;
+
+		//var center = tiledMap_calculateCenter(smartLocations);
+		tiledMap_sort(tiledMapSettings.addresses, latlng);
+
+		tiledMap_refreshAddresses();
+		$("#tiledMap_locationText").html( $("#mapAddress").val()+" "+$("#mapPostalCode").val() );
+
+		$("#btnMapNearSearch").prop('disabled', false);
+	}
+	tiledMapSettings.geofail = function() {
+		console.log("geo lookup fail");
+		tiledMap_clear();
+		tiledMapSettings.useDistance = false;
+		$("#btnMapNearSearch").prop('disabled', false);
+		$("#tiledMap_locationText").html( localizeText("status.unknown") );
+	}
+
+	tiledMapSettings.browserPosition = function(origin) {
+		console.log("success: "+origin);
+		tiledMapSettings.home = origin;
+		tiledMapSettings.useDistance = true;
+		tiledMap_sort(tiledMapSettings.addresses, origin);
+		tiledMap_refreshAddresses();
+		$("#tiledMap_locationText").html( localizeText("status.my_location") );
+	}
+	tiledMapSettings.browserPositionFailed = function(message) {
+		console.log("Browser Position Failed: " +message);
+		$("#useYourLocationLink").text( "Use Your Location (Unknown)" );
+		//addMarkers(globalPoints, sharedmap, null);
+	}
+	function useBrowserLocation() {
+		TILEMAP.getBrowserLocation(tiledMapSettings.browserPosition, tiledMapSettings.browserPositionFailed);
+	}
+
+
+</script>
+
+
+<style>
+	.tiledMapBox {
+		width: 100%;
+		height: 400px;
+		visibility: hidden;
+	}
+	table.tablepress tbody tr td.address {
+		padding-top: 4px;
+		padding-bottom: 12px;
+	}
+	table.tablepress tbody tr td.address div.address_content {
+		/*padding-right: 32px;*?
+		/*margin-right: 32px;*/
+	}
+	table.tablepress tbody tr td.address div.address_distance {
+		float: right;
+	}
+	table.tablepress tbody tr td.address div.address_title {
+		margin-right: 32px;
+		font-weight: bold;
+	}
+
+	table.tablepress tbody tr td.address .btn {
+
+		margin: 0px;
+		padding: 6px 12px;
+		/*left: 50%;
+		position: relative;*/
+	}
+	.registration-modal .modal-body a.link {
+		-webkit-transition-property: none;
+		-moz-transition-property: none;
+		-o-transition-property: none;
+		transition-property: none;
+		transition: none;
+		border:none;
+		display: inline;
+	}
+
+
+</style>
+
+<div class='row'>
+	<!--
+	<div id='tiledMap_locationsList' class='col-md-4' style='border:2px dashed blue;'>
+		<i>list of locations</i>
+		<br>searching...
+	</div>
+	<div id='locationList1' class='col-md-8' style='border:2px dashed blue;'>
+		temp
+	</div>
+	-->
+
+
+	<div class="col-12">
+		<div class='row'>
+			<div class='col-md-1' data-lang-id='near'>Near</div>
+			<div class='col-md-5'><input type='text' class='form-control' id='mapAddress' placeholder='Address'></div>
+			<div class='col-md-3'>
+				<button type="button" class="btn btn-primary btn-sm m-0" id='btnMapNearSearch' onclick='tiledMapSettings.findStart();'  data-lang-id='search'>Search</button>
+			</div>
+			<div class='col-md-4'><input type='hidden' class='form-control' id='mapPostalCode' placeholder='Postal Code' value=""></div>
+<!--			<div class='col-md-3'>-->
+<!--				<button type="button" class="btn btn-primary btn-sm m-0" id='btnMapNearSearch' onclick='tiledMapSettings.findStart();'  data-lang-id='search'>Search</button>-->
+
+<!--			</div>-->
+
+			<div class='col-md-1'></div>
+			<div class="col-md-11 mb-1">
+    <a class="link pb-1" href="javascript:useBrowserLocation();">
+        <img class="pr-2" src="{% static 'frontend/images/marker-plain.png' %}" alt="Location Marker" style="height:20px;">
+        <span id="useYourLocationLink" data-lang-id="your_location">
+            Use Your Location
+        </span>
+    </a>
+</div>
+
+		</div>
+
+	</div>
+
+	<div class="col-md-4 px-1 py-0" style='height:500px; overflow:auto;'>
+
+		<div id='tiledMap_locationsTable' class='columnTable tiledMapTable'>
+			<table id='tablepress-2' class='tablepress table-striped'>
+				<!--<thead>
+					<tr class="row-1 odd"><th class="column-1 pt-0">Locations</th></tr>
+				</thead>
+				-->
+				<tbody id='tiledMap_locations'>
+				</tbody>
+
+			</table>
+			<!--
+			<a href='#'>&lt;- 1-10</a>
+			<a href='#' class='float-right'>21-30 -&gt;</a>
+			-->
+
+		</div>
+	</div>
+
+
+	<div class='col-md-8'>
+		<div id="tiledMap" class='tiledMapBox'></div>
+
+		<div style='width:100%;'>
+		<span data-lang-id='near'>Near</span>: <span id='tiledMap_locationText' data-lang-id='status.unknown'>Unknown</span>
+		</div>
+		<div id='tiledMap_bottom' class='mt-0' style='width:100%; height: 40px;'>
+
+			<select class='form-control custom-select' name='numMarkers' id='numMarkers' onchange='tiledMap_refreshAddresses();'>
+				<option value='10' data-lang-id='first10'>Show first 10 locations</option>
+				<option value='20' data-lang-id='first20'>Show first 20 locations</option>
+				<option value='50' data-lang-id='first50'>Show first 50 locations</option>
+			</select>
+
+			<div class="form-row">
+			<div class="col form-group">
+			<div id='DEBUG_tiledMap_notifyDisabled'>MAP IS TEMPORARILY DISABLED FOR DEVELOPMENT</div>
+			</div>
+			</div>
+		</div>
+
+	</div>
+</div>

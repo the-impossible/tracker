@@ -1,0 +1,580 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+	<title>Canpar Express - Home</title>
+	{% include "frontend/includes/head.html" %}
+	<body class="home page-template-default page page-id-305 tfi-site-canpar">
+
+		<header class="site-header-wrap">
+			{% include "frontend/includes/navigation.html" %}
+		</header>
+
+		<main id="content" class="main">
+			<div class="content-wrap content-page content-home">
+
+				<section id="carousel-block_5f3698f8216d5" class="orange-block carousel-block">
+					<div id="carousel-block_5f3698f8216d5_carousel" class="carousel ocb slide" data-ride="carousel">
+
+						<ol class="carousel-indicators">
+							<li data-target="#carousel-block_5f3698f8216d5_carousel" data-slide-to="0"></li>
+							<li data-target="#carousel-block_5f3698f8216d5_carousel" data-slide-to="1"></li>
+							<li data-target="#carousel-block_5f3698f8216d5_carousel" data-slide-to="2"></li>
+							<li data-target="#carousel-block_5f3698f8216d5_carousel" data-slide-to="3"></li>
+						</ol>
+
+						<div class="carousel-inner">
+
+							<div class="carousel-item active" style="height: 50vh;">
+								<div class="carousel-image"
+									style="background-image: url('{% static "frontend/images/uploads/tfi-robert-lowdon_0231_Small-Extended_Web.jpg" %}'); background-size: cover;">
+								</div>
+
+								<div class="carousel-caption">
+									<p class="h4 carousel-title">Become a Customer</p>
+									<p>Shipping solutions for all your business needs.</p>
+									<a class="btn btn-primary" href="{% url 'landing:home' %}" target="_self">Learn More</a>
+								</div>
+
+								<div class="overlay" style="background-color:#000000;opacity:36%"></div>
+							</div>
+
+							<div class="carousel-item" style="height: 50vh;">
+								<div class="carousel-image"
+									style="background-image: url('{% static "frontend/images/large/Home_Banner_ECommerce_Web.jpg" %}'); background-size: cover;">
+								</div>
+
+								<div class="carousel-caption">
+									<p class="h4 carousel-title">E-commerce Solutions</p>
+									<p>E-commerce solutions to help your business grow.</p>
+									<a class="btn btn-primary" href="{% url 'landing:home' %}" target="_self">Learn More</a>
+								</div>
+
+								<div class="overlay" style="background-color:#000000;opacity:36%"></div>
+							</div>
+
+							<div class="carousel-item" style="height: 50vh;">
+								<div class="carousel-image"
+									style="background-image: url('{% static "frontend/images/carousel_home_smartspot2.jpg" %}'); background-size: cover;">
+								</div>
+
+								<div class="carousel-caption">
+									<p class="h4 carousel-title">SMARTSpots</p>
+									<p>Hassle free drop off and pick up locations.</p>
+									<a class="btn btn-primary" href="{% url 'landing:home' %}" target="_self">Learn More</a>
+								</div>
+
+								<div class="overlay" style="background-color:#000000;opacity:36%"></div>
+							</div>
+
+							<div class="carousel-item" style="height: 50vh;">
+								<div class="carousel-image"
+									style="background-image: url('{% static "frontend/images/carousel_billingcenter.png" %}'); background-size: cover;">
+								</div>
+
+								<div class="carousel-caption">
+									<p class="h5 carousel-title" style="font-size: large">
+										The Canpar Express Billing Centre Is Coming
+									</p>
+
+									<p style="font-size: medium;">
+										Launching in the coming months, our new Billing Centre allows you to manage invoices, payments, and reporting.
+									</p>
+
+									<a class="btn btn-primary" href="{% url 'landing:home' %}" target="_self">Learn More</a>
+								</div>
+
+								<div class="overlay" style="background-color:#000000;opacity:36%"></div>
+							</div>
+
+						</div>
+
+						<div class="controls-container">
+							<a class="carousel-control-prev" href="#carousel-block_5f3698f8216d5_carousel" role="button" data-slide="prev">
+								<span class="carousel-control-prev-icon"></span>
+								<span class="sr-only">Previous</span>
+							</a>
+
+							<button id="toggleCarousel" role="button" aria-label="Pause"></button>
+
+							<a class="carousel-control-next" href="#carousel-block_5f3698f8216d5_carousel" role="button" data-slide="next">
+								<span class="carousel-control-next-icon"></span>
+								<span class="sr-only">Next</span>
+							</a>
+						</div>
+
+					</div>
+				</section>
+
+				<section id="quick-tracker-block_5f3fe6781300d" class="orange-block quick-tracker-block">
+					<div class="container">
+						<div class="row">
+							<div class="col-12">
+								<section class="quick-tracker">
+									<div class="tracking-container">
+										<h3 class="h3">Track</h3>
+
+										<form class="tracking-form" id="tracking-form" method="post" action="{% url 'landing:track' %}">
+											{% csrf_token %}
+
+											<input
+												type="text"
+												class="form-input"
+												id="reference"
+												name="reference"
+												placeholder="Enter your delivery reference"
+												value="{{ request.POST.reference }}"
+												required
+												autocomplete="off"
+											>
+
+											<button type="submit" class="btn btn-primary track-button">
+												Track Shipment
+											</button>
+										</form>
+
+										<a href="{% url 'landing:home' %}" class="tracking-options-url secondary-link">
+											<p class="tracking-options">Advanced Tracking</p>
+										</a>
+
+									</div>
+								</section>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="quick-links-block_5f3fe6c313012" class="orange-block quick-links-block">
+					<div class="quick-links-container container-fluid">
+						<div class="row">
+
+							<a class="col single-quick-link-container" href="{% url 'landing:home' %}" target="_blank">
+								<div class="quick-link">
+									<span class="quick-link-icon">
+										<img src="{% static 'frontend/images/icon-shipnow.svg' %}" alt="Ship Now">
+									</span>
+									<p class="h6 link-title">Ship Now</p>
+								</div>
+							</a>
+
+							<a class="col single-quick-link-container" href="{% url 'landing:home' %}" target="">
+								<div class="quick-link">
+									<span class="quick-link-icon">
+										<img src="{% static 'frontend/images/icon-ratecalculator.svg' %}" alt="Rate Calculator">
+									</span>
+									<p class="h6 link-title">Rate Calculator</p>
+								</div>
+							</a>
+
+							<a class="col single-quick-link-container" href="{% url 'landing:home' %}" target="_blank">
+								<div class="quick-link">
+									<span class="quick-link-icon">
+										<img src="{% static 'frontend/images/icon-collectservice.svg' %}" alt="Collect Service">
+									</span>
+									<p class="h6 link-title">Collect Service</p>
+								</div>
+							</a>
+
+							<a class="col single-quick-link-container" href="{% url 'landing:home' %}" target="">
+								<div class="quick-link">
+									<span class="quick-link-icon">
+										<img src="{% static 'frontend/images/icon-returntag.svg' %}" alt="Return Tag Service">
+									</span>
+									<p class="h6 link-title">Return Tag Service</p>
+								</div>
+							</a>
+
+							<a class="col single-quick-link-container" href="{% url "landing:location" %}" target="">
+								<div class="quick-link">
+									<span class="quick-link-icon">
+										<img src="{% static 'frontend/images/icon-find_a_location.svg' %}" alt="Find a Location">
+									</span>
+									<p class="h6 link-title">Find a Location</p>
+								</div>
+							</a>
+						</div>
+					</div>
+				</section>
+
+				<section id="cta-block_5f36a422cf65b"
+				class="orange-block cta-block has-bg-color-image bg-color-light image-text-block-cta select-posts text-dark align-left no-bg-image">
+					<div class="section-contents">
+						<div class="container">
+
+							<div class="row">
+
+								<!-- Shipping -->
+								<div class="col cta-col">
+									<a href="{% url 'landing:home' %}"
+									class="card-link"
+									aria-label="Learn more about Service / Solution CTA">
+
+										<div class="card align-left">
+											<div class="card-body">
+												<div class="card-content">
+
+													<h3 class="h3 card-title">Shipping</h3>
+
+													<div class="card-text-and-links">
+														<div class="card-text">
+															<p>
+																Canpar Express is focused on shipping solutions designed to meet the changing needs of our customers.
+																Canpar's suite of services allows you the flexibility to balance speed and cost for your everyday shipping needs
+															</p>
+														</div>
+
+														<div class="card-link-container">
+															<span class="card-link learn-more-link">Learn More</span>
+														</div>
+													</div>
+
+												</div>
+											</div>
+										</div>
+									</a>
+								</div>
+
+								<!-- E-commerce -->
+								<div class="col cta-col">
+									<a href="{% url 'landing:home' %}"
+									class="card-link"
+									aria-label="Learn more about Service / Solution CTA">
+
+										<div class="card align-left">
+											<div class="card-body">
+												<div class="card-content">
+
+													<h3 class="h3 card-title">E-commerce</h3>
+
+													<div class="card-text-and-links">
+														<div class="card-text">
+															<p>
+																As more consumers move to online shopping, it is critical to have the tools in place to ensure a seamless delivery experience.
+																Whether it's the information or delivery options, Canpar has designed tools to meet all your business needs.
+															</p>
+														</div>
+
+														<div class="card-link-container">
+															<span class="card-link learn-more-link">Learn More</span>
+														</div>
+													</div>
+
+												</div>
+											</div>
+										</div>
+									</a>
+								</div>
+
+								<!-- Support -->
+								<div class="col cta-col">
+									<a href="{% url 'landing:home' %}"
+									class="card-link"
+									aria-label="Learn more about Service / Solution CTA">
+
+										<div class="card align-left">
+											<div class="card-body">
+												<div class="card-content">
+
+													<h3 class="h3 card-title">Support</h3>
+
+													<div class="card-text-and-links">
+														<div class="card-text">
+															<p>
+																Have questions about how to ship or how to get information on your package delivery -
+																go to our support page for up to date information.
+															</p>
+														</div>
+
+														<div class="card-link-container">
+															<span class="card-link learn-more-link">Learn More</span>
+														</div>
+													</div>
+
+												</div>
+											</div>
+										</div>
+									</a>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+				</section>
+
+				<section id="cta-block_5f3fe77e3a4b9" class="orange-block cta-block responsive-network-cta has-bg-color-image bg-color-white full-width-cta select-posts full-width-bg text-dark align-left"
+						style="background-image: url('{% static "frontend/images/uploads/NetworkIllustration_Wide-1.png" %}')">
+
+					<div class="section-contents">
+						<div class="container">
+
+							<div class="row">
+
+								<div class="col cta-col">
+									<div class="card align-left">
+										<div class="card-body">
+
+											<div class="card-content">
+
+												<h3 class="h3 card-title">Network</h3>
+
+												<div class="card-text-and-links">
+
+													<div class="card-text">
+														<h4>
+															Founded in 1976, our expertise as a parcel delivery specialist comes down to our people.
+															Everything Canpar Express does—product development, technological upgrades, customer service—
+															is shaped and tailored to transporting our customers' parcels efficiently and cost-effectively.
+														</h4>
+
+														<p>
+															Canpar Express was purchased by TFI International in 2002 and is a key member of the package and courier segment.
+															TFI International creates value for shareholders by managing and investing in a growing network of independent operating companies.
+															TFI International provides a comprehensive and unique combination of capabilities, resources and geographical coverage across North America.
+														</p>
+													</div>
+
+													<div class="card-link-container">
+														<!-- intentionally empty -->
+													</div>
+
+												</div>
+
+											</div>
+
+											<div class="card-image-container no-image"></div>
+
+										</div>
+									</div>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+				</section>
+
+				<section id="post-quick-view-block_5f40227c4088c" class="orange-block post-quick-view-block in-the-news-block has-bg-color-image bg-color-light">
+
+					<div class="container">
+						<div class="row">
+							<div class="col-lg-6">
+								<h2 class="h2 block-title">In the News</h2>
+							</div>
+							<div class="view-more-button-container col-lg-6">
+								<a class="btn btn-primary" href="{% url 'landing:home' %}">
+									Visit Media Centre
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="container posts-container">
+						<div class="row posts-row">
+
+							<div class="post-preview spotlight">
+								<a href="{% url 'landing:home' %}" class="post-permalink" aria-label="Visit this post">
+									<div class="post-inner-container">
+										<p class="spotlight-text">spotlight</p>
+
+										<div class="post-image-container">
+											<img src="{% static 'frontend/images/en/cta-community_involvement-en.png' %}" class="post-image" alt="Community Involvement">
+										</div>
+
+										<div class="post-content-container">
+											<h3 class="h3 post-title">Community Involvement</h3>
+
+											<div class="post-excerpt-container">
+												<p class="post-excerpt">
+													Canpar is proud to partner with outstanding organizations in the Canadian market.
+												</p>
+											</div>
+
+											<span class="post-url">Learn More</span>
+										</div>
+									</div>
+								</a>
+							</div>
+
+							<div class="post-preview">
+								<a href="{% url 'landing:home' %}" class="post-permalink">
+									<div class="post-inner-container">
+
+										<div class="post-image-container">
+											<img src="{% static 'frontend/images/large/Service_Alerts_and_Updates.jpg' %}" class="post-image" alt="Service Alerts">
+										</div>
+
+										<div class="post-content-container">
+											<h3 class="h3 post-title">Service Alerts & Updates</h3>
+
+											<div class="post-excerpt-container">
+												<p class="post-excerpt">
+													Stay up-to-date and informed on important service alerts and communications.
+												</p>
+											</div>
+
+											<span class="post-url">Learn More</span>
+										</div>
+
+									</div>
+								</a>
+							</div>
+
+							<div class="post-preview">
+								<a href="{% url 'landing:home' %}" class="post-permalink">
+									<div class="post-inner-container">
+
+										<div class="post-image-container">
+											<img src="{% static 'frontend/images/large/Home_InTheNews_Holiday_Web.png' %}" class="post-image" alt="Holiday Schedule">
+										</div>
+
+										<div class="post-content-container">
+											<h3 class="h3 post-title">Holiday Schedule</h3>
+
+											<div class="post-excerpt-container">
+												<p class="post-excerpt">
+													Keep informed on holiday schedules throughout the year.
+												</p>
+											</div>
+
+											<span class="post-url">Learn More</span>
+										</div>
+
+									</div>
+								</a>
+							</div>
+
+						</div>
+					</div>
+
+					<div class="container button-container-mobile">
+						<div class="row">
+							<div class="view-more-button-container-mobile">
+								<a class="btn btn-primary" href="{% url 'landing:home' %}">
+									Visit Media Centre
+								</a>
+							</div>
+						</div>
+					</div>
+
+				</section>
+
+				<section id="carousel-block_5f3698f8216d51" class="orange-block carousel-block">
+
+					<div id="carousel-block_5f3698f8216d5_carousel1" class="carousel ocb slide" data-ride="carousel">
+
+						<div class="carousel-inner">
+
+							<div class="carousel-item active" style="height: 60vh;">
+
+								<div class="carousel-caption" style="text-align:left;left:5%;color:#0b2e13;width:50%">
+									<p style="font-size: large;">
+										"Our experience with Canpar and Loomis Express has been exceptional. We initially sought a fast and reliable partner offering competitive prices and support for our growth, and the Express group delivered. Their customer service, issue resolution, and communication are top-notch, and their rates are favorable for larger packages. We can confidently rate them 5/5. They have exceeded our expectations, making them a valuable partner in our journey."
+										<br><br>
+										<b>Sherdeep Singh, CEO Parts Avatar</b><br>
+										<a target="_blank" href="{% url 'landing:home' %}">
+											Parts Avatar, Canada's largest online auto-parts store
+										</a>
+									</p>
+								</div>
+
+								<div class="carousel-caption" style="left:8%;width:50%">
+									<a target="_blank" href="{% url 'landing:home' %}">
+										<img
+											src="{% static 'frontend/images/large/Parts_Avatar_CEO.jpg' %}"
+											class="attachment-large size-large"
+											alt="Parts Avatar CEO"
+											style="width:80%;border-radius:60px 0 0 60px / 300px 0 0 300px;"
+										/>
+									</a>
+								</div>
+
+							</div>
+
+						</div>
+
+					</div>
+
+				</section>
+
+				<section id="cta-block_5f3fe7973a4ba" class="orange-block bg-color-light cta-block full-width-cta select-posts text-dark align-left overhang no-bg-image">
+
+					<div class="section-contents">
+						<div class="container">
+
+							<div class="row">
+
+								<div class="col cta-col">
+
+									<div class="card align-left">
+
+										<div class="card-body">
+
+											<div class="card-content has-image">
+
+												<h3 class="h3 card-title">MyCanpar</h3>
+
+												<div class="card-text-and-links">
+
+													<div class="card-text">
+														<h4>
+															The Canpar Express portal gives our customers access to enhanced features to better manage their shipping process on a day to day basis.
+														</h4>
+
+														<p class="mb-4">
+															<a href="{% url 'landing:home' %}">Click here</a> to login to your portal. You can email customer service if you don't have access through your account.
+															If you don't have an account <a href="contact/become_customer.htm">click here</a> to become a customer.
+														</p>
+													</div>
+
+													<div class="card-link-container">
+
+														<a class="card-link learn-more-link two-links" href="#registration-modal" target="_self">
+															Register Now
+														</a>
+
+														<a class="card-link learn-more-link two-links" href="{% url 'landing:home' %}" target="_self">
+															Learn About the Benefits
+														</a>
+
+													</div>
+
+												</div>
+
+											</div>
+
+											<div class="card-image-container has-image">
+
+												<div class="card-image">
+													<img
+														src="{% static 'frontend/images/PortalCTA.png' %}"
+														class="attachment-large size-large"
+														alt="MyCanpar Portal"
+														width="660"
+														height="576"
+														loading="lazy"
+													/>
+												</div>
+
+											</div>
+
+										</div>
+
+									</div>
+
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+				</section>
+			</div>
+		</main>
+
+		{% include "frontend/includes/footer.html" %}
+
+		{% include "frontend/includes/registration.html" %}
+		{% include "frontend/includes/scripts.html" %}
+	</body>
+</html>

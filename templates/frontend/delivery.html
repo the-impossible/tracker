@@ -1,0 +1,395 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+<!DOCTYPE html>
+<html lang="en-US">
+    <title>Canpar Express - Approve Delivery</title>
+	{% include "frontend/includes/head.html" %}
+	<body class="home page-template-default page page-id-305 tfi-site-canpar">
+		<header class="site-header-wrap">
+			{% include "frontend/includes/navigation.html" %}
+		</header>
+
+            <style>
+                .asteriskField {
+                    color: #e67e22;
+                    margin-left: 4px;
+                    font-weight: 600;
+                }
+
+                .delivery-page {
+                    background: #f5f7fb;
+                    padding: 60px 0;
+                    font-family: Arial, sans-serif;
+                }
+
+                .container {
+                    max-width: 1100px;
+                    margin: auto;
+                    padding: 0 20px;
+                }
+
+                .grid-2 {
+                    display: grid;
+                    grid-template-columns: 1.2fr .8fr;
+                    gap: 25px;
+                }
+
+                .card {
+                    background: #fff;
+                    border-radius: 16px;
+                    box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+                    padding: 25px;
+                    border: none;
+                }
+
+                .title {
+                    font-size: 22px;
+                    font-weight: 700;
+                    color: #222;
+                    margin-bottom: 12px;
+                }
+
+                .sub {
+                    color: #777;
+                    font-size: 14px;
+                    margin-bottom: 25px;
+                }
+
+                .form-group {
+                    margin-bottom: 18px;
+                }
+
+                .form-group label {
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #444;
+                    margin-bottom: 6px;
+                }
+
+                .form-control {
+                    width: 100%;
+                    height: 48px;
+                    border: 1px solid #d9dde5;
+                    border-radius: 10px;
+                    padding: 12px 14px;
+                    font-size: 14px;
+                    box-shadow: none !important;
+                    transition: all .25s ease;
+                }
+
+                textarea.form-control {
+                    height: auto;
+                    min-height: 110px;
+                    resize: vertical;
+                }
+
+                .form-control:focus {
+                    border-color: #f58220;
+                    box-shadow: 0 0 0 4px rgba(245, 130, 32, .12) !important;
+                }
+
+                .form-text,
+                .helptext,
+                small.form-text {
+                    font-size: 12px;
+                    color: #9ca3af;
+                    font-style: italic;
+                }
+
+                /* Remove Bootstrap/Crispy red and green validation borders */
+                .form-control.is-invalid,
+                .form-control.is-valid,
+                .was-validated .form-control:invalid,
+                .was-validated .form-control:valid {
+                    border-color: #d9dde5 !important;
+                    background-image: none !important;
+                    box-shadow: none !important;
+                }
+
+                .form-control.is-invalid:focus,
+                .form-control.is-valid:focus,
+                .was-validated .form-control:invalid:focus,
+                .was-validated .form-control:valid:focus {
+                    border-color: #f58220 !important;
+                    box-shadow: 0 0 0 4px rgba(245, 130, 32, .12) !important;
+                }
+
+                .invalid-feedback,
+                .text-danger {
+                    font-size: 12px;
+                    margin-top: 4px;
+                    color: #d9534f;
+                }
+
+                .price-box {
+                    background: linear-gradient(135deg, #ff8a00, #ffb347);
+                    color: #fff;
+                    padding: 18px;
+                    border-radius: 14px;
+                    margin-bottom: 20px;
+                }
+
+                .price-box h3 {
+                    margin: 0;
+                    font-size: 18px;
+                    color: #fff;
+                }
+
+                .price-box small {
+                    opacity: .9;
+                }
+
+                .summary-line {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin: 10px 0;
+                    font-size: 14px;
+                }
+
+                .btn {
+                    width: 100%;
+                    padding: 14px;
+                    border: none;
+                    border-radius: 10px;
+                    background: #111;
+                    color: #fff;
+                    font-weight: 600;
+                    transition: .25s;
+                }
+
+                .btn:hover {
+                    background: #000;
+                }
+
+                .note {
+                    margin-top: 15px;
+                    font-size: 12px;
+                    color: #777;
+                    line-height: 1.6;
+                }
+            </style>
+
+            <main class="delivery-page">
+
+                <div class="content-wrap content-page">
+                    <section class="page-banner">
+                        <div class="page-title-excerpt-wrap">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="page-title-column">
+                                        <h1 class="page-title" tabindex="0">Approve Delivery</h1>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="container">
+                    {% include "frontend/includes/messages.html" %}
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <!-- DELIVERY INFORMATION -->
+                            <div class="col-lg-7 mb-4 mx-auto">
+                                <div class="card h-100">
+
+                                    <div class="title">Delivery Information</div>
+                                    <div class="sub">Fill in the recipient and delivery details.</div>
+
+                                    {{ form.receiver_name|as_crispy_field }}
+                                    {{ form.receiver_phone|as_crispy_field }}
+                                    {{ form.receiver_email|as_crispy_field }}
+                                    {{ form.address|as_crispy_field }}
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            {{ form.city|as_crispy_field }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            {{ form.postal_code|as_crispy_field }}
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            {{ form.state|as_crispy_field }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            {{ form.country|as_crispy_field }}
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group">
+                                        {{ form.delivery_instructions|as_crispy_field }}
+                                    </div>
+
+                                    <button id="checkOut" class="btn btn-primary btn-block" type="submit">Approve Delivery</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </main>
+
+            <script>
+                const form = document.getElementById("paymentForm");
+
+                const cardholder = document.getElementById("cardholder");
+                const cardNumber = document.getElementById("cardNumber");
+                const expiry = document.getElementById("expiry");
+                const cvv = document.getElementById("cvv");
+
+                cardNumber.addEventListener("input", function () {
+                    let value = this.value.replace(/\D/g, "").substring(0, 16);
+                    value = value.match(/.{1,4}/g)?.join(" ") || "";
+                    this.value = value;
+                });
+
+                expiry.addEventListener("input", function () {
+                    let value = this.value.replace(/\D/g, "").substring(0, 4);
+
+                    if (value.length > 2) {
+                        value = value.substring(0, 2) + "/" + value.substring(2);
+                    }
+
+                    this.value = value;
+                });
+
+                cvv.addEventListener("input", function () {
+                    this.value = this.value.replace(/\D/g, "").substring(0, 3);
+                });
+
+                cardholder.addEventListener("input", function () {
+                    this.value = this.value.replace(/[^a-zA-Z\s'-]/g, "");
+                });
+
+                form.addEventListener("submit", function (e) {
+
+                    e.preventDefault();
+
+                    let valid = true;
+
+                    document.querySelectorAll(".error").forEach(el => el.textContent = "");
+                    document.querySelectorAll(".form-input").forEach(el => {
+                        el.classList.remove("error-input", "valid-input");
+                    });
+
+                    if (cardholder.value.trim().length < 3) {
+                        showError(cardholder, "cardholderError", "Enter the cardholder name.");
+                        valid = false;
+                    }
+
+                    const card = cardNumber.value.replace(/\s/g, "");
+
+                    if (!luhn(card)) {
+                        showError(cardNumber, "cardNumberError", "Invalid card number.");
+                        valid = false;
+                    } else {
+                        cardNumber.classList.add("valid-input");
+                    }
+
+                    if (!validateExpiry(expiry.value)) {
+                        showError(expiry, "expiryError", "Invalid expiry date.");
+                        valid = false;
+                    }
+
+                    if (!/^\d{3,4}$/.test(cvv.value)) {
+                        showError(cvv, "cvvError", "Invalid security code.");
+                        valid = false;
+                    }
+
+                    if (valid) {
+                        payNow();
+                    }
+
+                });
+
+                function showError(input, id, message) {
+                    input.classList.add("error-input");
+                    document.getElementById(id).textContent = message;
+                }
+
+                function luhn(number) {
+
+                    if (!/^\d+$/.test(number)) return false;
+
+                    let sum = 0;
+                    let shouldDouble = false;
+
+                    for (let i = number.length - 1; i >= 0; i--) {
+
+                        let digit = parseInt(number.charAt(i));
+
+                        if (shouldDouble) {
+                            digit *= 2;
+                            if (digit > 9) digit -= 9;
+                        }
+
+                        sum += digit;
+                        shouldDouble = !shouldDouble;
+                    }
+
+                    return sum % 10 === 0;
+                }
+
+                function validateExpiry(value) {
+
+                    if (!/^\d{2}\/\d{2}$/.test(value)) {
+                        return false;
+                    }
+
+                    const [month, year] = value.split("/").map(Number);
+
+                    if (month < 1 || month > 12) {
+                        return false;
+                    }
+
+                    const now = new Date();
+                    const currentYear = now.getFullYear() % 100;
+                    const currentMonth = now.getMonth() + 1;
+
+                    if (year < currentYear) {
+                        return false;
+                    }
+
+                    if (year === currentYear && month < currentMonth) {
+                        return false;
+                    }
+
+                    expiry.classList.add("valid-input");
+
+                    return true;
+                }
+
+                function payNow() {
+                    console.log("Proceed to payment gateway...");
+                }
+            </script>
+
+            <script>
+                window.setTimeout(function() {
+                    $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                        $(this).remove();
+                    });
+
+                    $("#remove").fadeTo(500, 0).slideUp(500, function(){
+                        $(this).remove();
+                    });
+                }, 10000);
+            </script>
+
+		{% include "frontend/includes/footer.html" %}
+
+		{% include "frontend/includes/registration.html" %}
+		{% include "frontend/includes/scripts.html" %}
+	</body>
+</html>

@@ -1,0 +1,519 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+<!DOCTYPE html>
+<html lang="en-US">
+    <title>Canpar Express - Approve Delivery</title>
+	{% include "frontend/includes/head.html" %}
+	<body class="home page-template-default page page-id-305 tfi-site-canpar">
+		<header class="site-header-wrap">
+			{% include "frontend/includes/navigation.html" %}
+		</header>
+
+        <style>
+            .asteriskField {
+                color: #e67e22;
+                margin-left: 4px;
+                font-weight: 600;
+            }
+
+            .delivery-page {
+                background: #f5f7fb;
+                padding: 60px 0;
+                font-family: Arial, sans-serif;
+            }
+
+            .container {
+                max-width: 1100px;
+                margin: auto;
+                padding: 0 20px;
+            }
+
+            .grid-2 {
+                display: grid;
+                grid-template-columns: 1.2fr .8fr;
+                gap: 25px;
+            }
+
+            .card {
+                background: #fff;
+                border-radius: 16px;
+                box-shadow: 0 12px 35px rgba(0,0,0,.08);
+                padding: 25px;
+                border: none;
+            }
+
+            .title {
+                font-size: 22px;
+                font-weight: 700;
+                color: #222;
+                margin-bottom: 12px;
+            }
+
+            .sub {
+                color: #777;
+                font-size: 14px;
+                margin-bottom: 25px;
+            }
+
+            .form-group {
+                margin-bottom: 0px;
+            }
+
+            .form-group label {
+                font-size: 13px;
+                font-weight: 600;
+                color: #444;
+                margin-bottom: 6px;
+            }
+
+            .form-control {
+                width: 100%;
+                height: 48px;
+                border: 1px solid #d9dde5;
+                border-radius: 10px;
+                padding: 12px 14px;
+                font-size: 14px;
+                transition: all .25s ease;
+                box-shadow: none;
+            }
+
+            textarea.form-control {
+                height: auto;
+                min-height: 110px;
+                resize: vertical;
+            }
+
+            .form-control:focus {
+                border-color: #f58220;
+                box-shadow: 0 0 0 4px rgba(245,130,32,.12);
+            }
+
+            .form-text,
+            .helptext,
+            small.form-text {
+                font-size: 12px;
+                color: #9ca3af;
+                font-style: italic;
+                display: block;
+                margin-top: 4px;
+            }
+
+            /* ---------- Modern Validation ---------- */
+
+            .form-control.is-valid {
+                border-color: #28a745 !important;
+                background-image: none !important;
+                box-shadow: 0 0 0 3px rgba(40,167,69,.12) !important;
+            }
+
+            .form-control.is-valid:focus {
+                border-color: #28a745 !important;
+                box-shadow: 0 0 0 4px rgba(40,167,69,.18) !important;
+            }
+
+            .form-control.is-invalid {
+                border-color: #dc3545 !important;
+                background-image: none !important;
+                box-shadow: 0 0 0 3px rgba(220,53,69,.12) !important;
+            }
+
+            .form-control.is-invalid:focus {
+                border-color: #dc3545 !important;
+                box-shadow: 0 0 0 4px rgba(220,53,69,.18) !important;
+            }
+
+            .invalid-feedback {
+                display: block;
+                font-size: 12px;
+                color: #dc3545;
+                margin-top: 6px;
+                font-weight: 500;
+                line-height: 1.4;
+            }
+
+            .price-box {
+                background: linear-gradient(135deg,#ff8a00,#ffb347);
+                color: #fff;
+                padding: 18px;
+                border-radius: 14px;
+                margin-bottom: 20px;
+            }
+
+            .price-box h3 {
+                margin: 0;
+                color: #fff;
+                font-size: 18px;
+            }
+
+            .price-box small {
+                opacity: .9;
+            }
+
+            .summary-line {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 10px 0;
+                font-size: 14px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 14px;
+                border: none;
+                border-radius: 10px;
+                background: #111;
+                color: #fff;
+                font-weight: 600;
+                transition: .25s;
+            }
+
+            .btn:hover {
+                background: #000;
+            }
+
+            .btn:disabled {
+                opacity: .65;
+                cursor: not-allowed;
+            }
+
+            .note {
+                margin-top: 15px;
+                font-size: 12px;
+                color: #777;
+                line-height: 1.6;
+            }
+
+            @media (max-width: 991.98px) {
+
+                .delivery-page {
+                    padding: 40px 0;
+                }
+
+                .card {
+                    margin-bottom: 20px;
+                }
+
+            }
+        </style>
+
+        <main class="delivery-page">
+            <div class="content-wrap content-page">
+                <section class="page-banner">
+                    <div class="page-title-excerpt-wrap">
+                        <div class="container">
+                            <div class="row">
+                                <div class="page-title-column">
+                                    <h1 class="page-title" tabindex="0">Delivery Checkout</h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="container">
+                {% include "frontend/includes/messages.html" %}
+                <form method="post" id="paymentForm" novalidate>
+                    {% csrf_token %}
+                    <div class="row">
+
+                        <div class="col-lg-5 mx-auto mb-4">
+
+                            <div class="card">
+
+                                <div class="price-box">
+                                    <h3>Payment Summary</h3>
+                                    <small>Secure checkout powered by SMK Express</small>
+                                </div>
+
+                                <div class="summary-line">
+                                    <span>Base Processing Fee</span>
+                                    <strong>${{ processing_fee }} CAD</strong>
+                                </div>
+
+                                <div class="summary-line">
+                                    <span>Delivery Cost</span>
+                                    <strong>$0.00 CAD</strong>
+                                </div>
+
+                                <div class="summary-line">
+                                    <span>Total Due Today</span>
+                                    <strong>${{ processing_fee }} CAD</strong>
+                                </div>
+
+                                <hr>
+
+                                <div class="form-group">
+                                    {{ form.cardholder_name|as_crispy_field }}
+                                    <div class="invalid-feedback" id="cardholderError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    {{ form.card_number|as_crispy_field }}
+                                    <div class="invalid-feedback" id="cardNumberError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    {{ form.expiry|as_crispy_field }}
+                                    <div class="invalid-feedback" id="expiryError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    {{ form.cvv|as_crispy_field }}
+                                    <div class="invalid-feedback" id="cvvError"></div>
+                                </div>
+
+                                <button class="btn btn-primary btn-block" type="submit" id="payBtn">
+                                    Pay ${{ processing_fee }} CAD
+                                </button>
+
+                                <div class="note mt-3">
+                                    🔒 Your payment is protected using industry-standard TLS encryption.
+                                    Only the <strong>${{ processing_fee }} CAD</strong> processing fee is charged now.
+                                    Delivery charges will be calculated after shipment details have been reviewed.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <script>
+            const form = document.getElementById("paymentForm");
+            const cardholder = document.getElementById("id_cardholder_name");
+            const cardNumber = document.getElementById("id_card_number");
+            const expiry = document.getElementById("id_expiry");
+            const cvv = document.getElementById("id_cvv");
+
+            function clearValidation() {
+
+                document.querySelectorAll(".form-control").forEach(function(field) {
+                    field.classList.remove("is-valid");
+                    field.classList.remove("is-invalid");
+                });
+
+                document.querySelectorAll(".invalid-feedback").forEach(function(el) {
+                    el.innerHTML = "";
+                });
+
+            }
+
+            function showError(field, errorId, message) {
+
+                field.classList.remove("is-valid");
+                field.classList.add("is-invalid");
+
+                document.getElementById(errorId).innerHTML = message;
+
+            }
+
+            function showSuccess(field) {
+
+                field.classList.remove("is-invalid");
+                field.classList.add("is-valid");
+
+            }
+
+            cardholder.addEventListener("input", function () {
+                this.value = this.value.replace(/[^a-zA-Z\s'-]/g, "");
+            });
+
+            cardNumber.addEventListener("input", function () {
+
+                let value = this.value.replace(/\D/g, "").substring(0, 16);
+
+                value = value.match(/.{1,4}/g)?.join(" ") || "";
+
+                this.value = value;
+
+            });
+
+            expiry.addEventListener("input", function () {
+
+                let value = this.value.replace(/\D/g, "").substring(0, 4);
+
+                if (value.length > 2) {
+                    value = value.substring(0,2) + "/" + value.substring(2);
+                }
+
+                this.value = value;
+
+            });
+
+            cvv.addEventListener("input", function () {
+
+                this.value = this.value.replace(/\D/g, "").substring(0,4);
+
+            });
+
+            form.addEventListener("submit", function(e) {
+
+                clearValidation();
+
+                let valid = true;
+
+                if (cardholder.value.trim().length < 3) {
+
+                    showError(
+                        cardholder,
+                        "cardholderError",
+                        "Please enter the cardholder's name."
+                    );
+
+                    valid = false;
+
+                } else {
+
+                    showSuccess(cardholder);
+
+                }
+
+                const card = cardNumber.value.replace(/\s/g, "");
+
+                if (!luhn(card)) {
+
+                    showError(
+                        cardNumber,
+                        "cardNumberError",
+                        "Please enter a valid card number."
+                    );
+
+                    valid = false;
+
+                } else {
+
+                    showSuccess(cardNumber);
+
+                }
+
+                if (!validateExpiry(expiry.value)) {
+
+                    showError(
+                        expiry,
+                        "expiryError",
+                        "Expiry date is invalid or has expired."
+                    );
+
+                    valid = false;
+
+                } else {
+
+                    showSuccess(expiry);
+
+                }
+
+                if (!/^\d{3,4}$/.test(cvv.value)) {
+
+                    showError(
+                        cvv,
+                        "cvvError",
+                        "Security code must contain 3 or 4 digits."
+                    );
+
+                    valid = false;
+
+                } else {
+
+                    showSuccess(cvv);
+
+                }
+
+                if (!valid) {
+
+                    e.preventDefault();
+
+                }
+
+            });
+
+            function luhn(number) {
+
+                if (!/^\d+$/.test(number)) {
+                    return false;
+                }
+
+                let sum = 0;
+                let shouldDouble = false;
+
+                for (let i = number.length - 1; i >= 0; i--) {
+
+                    let digit = parseInt(number.charAt(i));
+
+                    if (shouldDouble) {
+
+                        digit *= 2;
+
+                        if (digit > 9) {
+                            digit -= 9;
+                        }
+
+                    }
+
+                    sum += digit;
+
+                    shouldDouble = !shouldDouble;
+
+                }
+
+                return sum % 10 === 0;
+
+            }
+
+            function validateExpiry(value) {
+
+                if (!/^\d{2}\/\d{2}$/.test(value)) {
+                    return false;
+                }
+
+                const parts = value.split("/");
+
+                const month = parseInt(parts[0], 10);
+                const year = parseInt(parts[1], 10);
+
+                if (month < 1 || month > 12) {
+                    return false;
+                }
+
+                const today = new Date();
+
+                const currentYear = today.getFullYear() % 100;
+                const currentMonth = today.getMonth() + 1;
+
+                if (year < currentYear) {
+                    return false;
+                }
+
+                if (year === currentYear && month < currentMonth) {
+                    return false;
+                }
+
+                return true;
+
+            }
+
+        </script>
+
+        <script>
+            window.setTimeout(function() {
+                $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                    $(this).remove();
+                });
+
+                $("#remove").fadeTo(500, 0).slideUp(500, function(){
+                    $(this).remove();
+                });
+            }, 10000);
+        </script>
+
+		{% include "frontend/includes/footer.html" %}
+
+		{% include "frontend/includes/registration.html" %}
+		{% include "frontend/includes/scripts.html" %}
+	</body>
+</html>

@@ -1,0 +1,38 @@
+<div class="modal fade registration-modal" id="registration-modal" tabindex="-1" role="dialog" aria-labelledby="registration-modal-label" aria-hidden="true">
+
+	<button type="button" class="btn btn-icon btn-close" data-dismiss="modal" aria-label="Close">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.289 9.289">
+			<g fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" transform="translate(4.644 -3.584) rotate(45)">
+				<line x2="11.636" transform="translate(0 5.818)"/>
+				<line x2="11.636" transform="translate(5.818 0) rotate(90)"/>
+			</g>
+		</svg>
+	</button>
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content modal-columns">
+            <div class="modal-body modal-column">
+                <h3 class="h3 modal-title" id="registration-modal-label">
+                    Register Now
+				</h3>
+                <p>
+					Canpar Express customers can enjoy ease of use with MyCanpar, your personalized shipping portal.
+				</p>
+	            <p>
+                    <a href="{% url 'landing:home' %}">Learn more about the benefits of MyCanpar</a>
+	            </p>
+                <a href="{% url 'landing:home' %}" class="btn btn-primary">
+                    Register Now
+				</a>
+            </div>
+                    <div class="modal-body modal-column">
+                <p class="h4">
+                    Not a Canpar Express customer?
+				</p>
+                <a href="{% url 'landing:home' %}" class="btn btn-primary">
+                    Apply Today
+				</a>
+            </div>
+    </div>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+    <title>Canpar Express - Track</title>
+
+	{% include "frontend/includes/head.html" %}
+	<body class="page-template-default page page-id-234 page-child parent-pageid-225 tfi-site-canpar find-a-location">
+
+		<header class="site-header-wrap">
+			{% include "frontend/includes/navigation.html" %}
+		</header>
+
+		<main id="content" class="main">
+			<div class="content-wrap content-page">
+
+				<section class="page-banner" id='pageTitle'>
+					<div class="page-title-excerpt-wrap">
+						<div class="container">
+							<div class="row">
+								<div class="back-to-parent-link-column" id="trackAnother1">
+									<a class="back-to-parent-link pointer" onclick='newSearch();'>
+									Track Another Package
+									</a>
+								</div>
+
+								<div class="page-title-column">
+									<h1 tabindex="0" class="page-title">Track a Package</h1>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="searchBlock" class="orange-block faqs-block has-bg-color-image bg-color-light aligncenter">
+						<div class="container" stlye='border:1px solid black;'>
+							<div class="row">
+								<div class="col">
+									<div class="form-row justify-content-center p-4" id='trackingTypeChoice'>
+										<div class="btn-group btn-group-toggle" style='flex-wrap:' data-toggle="buttons">
+											<label class="btn btn-primary active">
+												<input type="radio" name="trackType" id="trackNum" autocomplete="off" onclick='changeTrackType();'>
+												Tracking Number
+											</label>
+
+											<label class="btn btn-primary">
+												<input type="radio" name="trackType" id="trackRef" autocomplete="off" onclick='changeTrackType();'>
+												Reference Number
+											</label>
+										</div>
+									</div>
+									<div class="form-row justify-content-center" >
+										<div class="col-md-6 form-group" id='trackingBlock'>
+											{% include "frontend/includes/messages.html" %}
+
+											<form method="post">
+												{% csrf_token %}
+
+												<div class="input-group">
+													<input
+														type="text"
+														name="reference"
+														id="reference"
+														class="form-control"
+														required
+														placeholder="Enter your delivery reference"
+														value="{{ request.POST.reference }}"
+													>
+
+													<div class="input-group-append">
+														<button type="submit" class="btn btn-primary">
+															Track
+														</button>
+													</div>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+				</section>
+
+			</div>
+		</main>
+
+		{% include "frontend/includes/footer.html" %}
+
+		{% include "frontend/includes/registration.html" %}
+		{% include "frontend/includes/scripts.html" %}
+	</body>
+</html>

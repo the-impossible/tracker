@@ -1,0 +1,96 @@
+<!-- Alert banner  -->
+
+
+<div class="alert alert-dismissible alert-primary header-alert fade show" role="alert">
+
+	<div class='alert_template d-none'>
+		<!-- Single Alert -->
+		<div class="carousel-item">
+			<a href="#" aria-label="">
+			<!-- Icon -->
+			<div class="alert-icon">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" style='width:auto;'>
+				<defs>
+				<style>
+					.alert-circle-bg {
+						fill: var(--alert-icon-bg-color, white);
+						stroke: var(--alert-icon-bg-stroke-color, white);
+						stroke-width: 2px;
+					}
+					.alert-exclamation-mark {
+						fill: var(--alert-icon-mark-color, black);
+					}
+				</style>
+				</defs>
+				<g transform="translate(-74.002 -10)">
+				<circle class="alert-circle-bg" cx="13" cy="13" r="12" transform="translate(74.002 10)"/>
+				<g class="alert-exclamation-mark" transform="translate(-145.616 -12)">
+				<path d="M232.638,37.946a1.027,1.027,0,1,1,0,2.054,1.027,1.027,0,0,1,0-2.054ZM231.693,30h1.891l-.266,6.839h-1.345Z" transform="translate(0)"/>
+				</g>
+				</g>
+			</svg>
+			</div>
+			<!-- Message -->
+			<div class="alert-message">
+			Alert Message  <span>Read More</span>
+			</div>
+			</a>
+		</div>
+	</div>
+
+
+	<div id="alert-slider" class="carousel slide" data-ride="carousel">
+		<div class="carousel-inner">
+		</div>
+	</div>
+
+	<!-- Close button -->
+	<button id='alertClose' type="button" class="btn btn-icon btn-close" data-dismiss="alert" aria-label="Close">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6.671 6.67">
+			<g fill="none" stroke-width="1.5" stroke-miterlimit="10" transform="translate(3.335 -2.275) rotate(45)">
+				<line stroke="currentColor" x2="7.934" transform="translate(0 3.967)"/>
+				<line stroke="currentColor" x2="7.934" transform="translate(3.967 0) rotate(90)"/>
+			</g>
+		</svg>
+	</button>
+</div>
+
+<script>
+	function alertsLoaded(request, response) {
+		//console.log("count: " + response.alerts.length);
+
+		var template = $(".alert_template > .carousel-item").first();
+		var carousel = $(".carousel-inner").first();
+
+		for (i=0; i<response.alerts.length; i++) {
+			var text = response.alerts[i].text;
+			var more = response.alerts[i].more!=null;
+
+			var message = text + (more?"<span>Read More</span>":"");
+			var alertBody = template.clone();
+			alertBody.find(".alert-message").html(message);
+			carousel.append(alertBody);
+		}
+
+
+		if (response.alerts.length>0) {
+			//Split from main.
+			$('#alert-slider .carousel-inner .carousel-item:first-of-type').addClass('active');
+			//Alerts - scroll to alert when clicked in the banner
+			$.each($('#alert-accordion .accordion-item-card'), function () {
+				var id = $(this).find('.card-header').attr('id');
+				var show = ($(this).find('.card-header .alert-header-trigger-btn .btn-accordion-trigger').attr('aria-expanded') === 'true');
+				if (show) {
+					$("html, body").animate({
+						scrollTop: $('#' + id).offset().top - 200,
+					}, 400);
+				}
+			});
+		} else {
+			$("#alertClose").hide();
+		}
+	}
+
+	//queryApi(API_ROOT.local+'/alert', {lang:"en"}, alertsLoaded, function(){}, null, {"fatal": function(){console.warn("Cannot load alerts")}});
+
+</script>
